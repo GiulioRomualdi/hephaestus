@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Kotlin and its Compose compiler plugin must move together.
+      kotlin:
+        patterns: ["org.jetbrains.kotlin*"]
+      android:
+        patterns: ["androidx.*", "com.android.*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
