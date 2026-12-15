@@ -1,0 +1,6 @@
+query Projects($entity: String!, $cursor: String, $size: Int!) {
+  models(entityName: $entity, after: $cursor, first: $size) {
+    pageInfo { endCursor hasNextPage }
+    edges { node { name entityName description runCount lastActive access } }
+  }
+}

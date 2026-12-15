@@ -1,0 +1,3 @@
+query Run($entity: String!, $project: String!, $run: String!, $summaryKeys: [String!]) {
+  project(name: $project, entityName: $entity) { run(name: $run) { ...RunFields } }
+}

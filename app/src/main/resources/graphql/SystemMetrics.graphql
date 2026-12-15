@@ -1,0 +1,3 @@
+query SystemMetrics($entity: String!, $project: String!, $run: String!, $samples: Int!) {
+  project(name: $project, entityName: $entity) { run(name: $run) { events(samples: $samples) } }
+}

@@ -1,0 +1,3 @@
+query Project($entity: String!, $project: String!) {
+  project(name: $project, entityName: $entity) { name entityName description runCount lastActive access }
+}

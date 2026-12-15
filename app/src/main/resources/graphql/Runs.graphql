@@ -1,0 +1,8 @@
+query Runs($entity: String!, $project: String!, $cursor: String, $size: Int!, $filters: JSONString, $order: String, $summaryKeys: [String!]) {
+  project(name: $project, entityName: $entity) {
+    runs(after: $cursor, first: $size, filters: $filters, order: $order) {
+      pageInfo { endCursor hasNextPage }
+      edges { node { ...RunFields } }
+    }
+  }
+}

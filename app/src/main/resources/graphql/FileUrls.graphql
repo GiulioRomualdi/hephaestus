@@ -1,0 +1,5 @@
+query FileUrls($entity: String!, $project: String!, $run: String!, $names: [String!]!) {
+  project(name: $project, entityName: $entity) {
+    run(name: $run) { files(names: $names) { edges { node { name directUrl } } } }
+  }
+}

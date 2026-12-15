@@ -1,0 +1,3 @@
+query Viewer {
+  viewer { username entity teams { edges { node { name } } } }
+}

@@ -1,0 +1,5 @@
+query Logs($entity: String!, $project: String!, $run: String!, $count: Int!) {
+  project(name: $project, entityName: $entity) {
+    run(name: $run) { logLines(last: $count) { edges { node { line } } } }
+  }
+}

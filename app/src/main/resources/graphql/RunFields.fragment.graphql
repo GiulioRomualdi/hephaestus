@@ -1,0 +1,6 @@
+fragment RunFields on Run {
+  name displayName state createdAt heartbeatAt tags group jobType notes
+  user { username }
+  sweep { name }
+  summaryMetrics(keys: $summaryKeys)
+}

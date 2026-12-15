@@ -1,0 +1,16 @@
+query RunDetail($entity: String!, $project: String!, $run: String!, $summaryKeys: [String!]) {
+  project(name: $project, entityName: $entity) {
+    run(name: $run) {
+      ...RunFields
+      config
+      fullSummary: summaryMetrics
+      historyKeys
+      host
+      commit
+      historyLineCount
+      logLineCount
+      fileCount
+      runInfo { program args os python gpu gpuCount git { remote commit } }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+query Artifacts($entity: String!, $project: String!, $run: String!) {
+  project(name: $project, entityName: $entity) {
+    run(name: $run) {
+      outputArtifacts(first: 50) { edges { node { ...ArtifactFields } } }
+      inputArtifacts(first: 50) { edges { node { ...ArtifactFields } } }
+    }
+  }
+}
+
+fragment ArtifactFields on Artifact {
+  versionIndex size createdAt
+  aliases { alias }
+  artifactType { name }
+  artifactSequence { name }
+}

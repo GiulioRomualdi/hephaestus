@@ -1,0 +1,10 @@
+query RunFiles($entity: String!, $project: String!, $run: String!, $cursor: String, $size: Int!) {
+  project(name: $project, entityName: $entity) {
+    run(name: $run) {
+      files(after: $cursor, first: $size) {
+        pageInfo { endCursor hasNextPage }
+        edges { node { name sizeBytes mimetype updatedAt } }
+      }
+    }
+  }
+}
