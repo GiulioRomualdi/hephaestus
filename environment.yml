@@ -1,0 +1,8 @@
+name: hephaestus
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - openjdk=17
+  - curl>=8,<9
+  - unzip>=6,<7

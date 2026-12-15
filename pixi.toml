@@ -1,0 +1,22 @@
+[workspace]
+name = "hephaestus"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+openjdk = "17.*"
+curl = ">=8,<9"
+unzip = ">=6,<7"
+
+[activation]
+scripts = ["tools/android-env.sh"]
+
+[tasks]
+sdk = { cmd = "bash tools/setup-android-sdk.sh", description = "Install Android SDK Platform 37.2, Build Tools 36.0.0 and Platform Tools" }
+build = { cmd = "./gradlew assembleDebug", description = "Build the debug APK" }
+test = { cmd = "./gradlew testDebugUnitTest", description = "Run unit and Robolectric tests" }
+install = { cmd = "./gradlew installDebug && adb shell am start -n io.github.giulioromualdi.hephaestus/.MainActivity", description = "Install and open the debug build on a connected device or emulator" }
+emulator = { cmd = "bash tools/start-emulator.sh", description = "Start an Android 16 Pixel 8 emulator (downloads the image on first use)" }
+screenshots = { cmd = "./gradlew recordRoborazziDebug", description = "Re-record the demo screenshots in app/src/test/screenshots" }
+screenshots-check = { cmd = "./gradlew verifyRoborazziDebug", description = "Fail if a demo screen no longer matches its screenshot" }
+check-api = { cmd = "python3 tools/check_api_contract.py", description = "Run the app's GraphQL operations against a live W&B server" }

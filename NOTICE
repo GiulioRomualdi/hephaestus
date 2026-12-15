@@ -1,0 +1,17 @@
+Hephaestus
+Copyright 2026 Giulio Romualdi
+
+This product is licensed under the MIT License (see LICENSE).
+
+Hephaestus is not affiliated with, sponsored or endorsed by Weights & Biases, Inc. or
+CoreWeave, Inc. "Weights & Biases", "W&B", "wandb" and "CoreWeave Forge" are trademarks of
+their respective owners and are used only to describe compatibility. The Hephaestus logo is original work
+distributed under the same MIT License.
+
+The app bundles the following third-party software, all under the Apache License, Version 2.0:
+
+- AndroidX libraries (Activity, Browser, Compose, Lifecycle, Material 3, Media3 ExoPlayer)
+  Copyright The Android Open Source Project
+- Kotlin standard library and kotlinx.coroutines, Copyright JetBrains s.r.o. and contributors
+- OkHttp and Okio, Copyright Square, Inc.
+- Coil, Copyright Coil Contributors
