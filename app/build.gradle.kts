@@ -97,7 +97,7 @@ dependencies {
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")
     testImplementation("org.robolectric:robolectric:4.18.1")
-    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.82.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.84.0")
     testImplementation("org.json:json:20261213")
     testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
 }
